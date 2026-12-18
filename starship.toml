@@ -1,0 +1,53 @@
+# ~/.config/starship.toml
+add_newline = false
+palette = "alpine_twilight"
+
+format = """
+[](mist_gray)\
+$username\
+[](bg:glacier_blue fg:mist_gray)\
+$directory\
+[](bg:twilight_blue fg:glacier_blue)\
+$git_branch\
+$git_status\
+[](bg:alpine_peach fg:twilight_blue)\
+$cmd_duration\
+[](fg:alpine_peach) \
+$character"""
+
+[palettes.alpine_twilight]
+mist_gray = "#94A3B8"      # Cool mountain shadow gray
+glacier_blue = "#9BB4D8"   # Pale twilight sky blue
+twilight_blue = "#7A98C4"  # Mid-sky periwinkle blue
+alpine_peach = "#E2A699"   # Subtle sunset highlight
+dark_ink = "#131722"       # Matches your terminal background
+error_red = "#F87171"
+
+[username]
+show_always = true
+style_user = "bg:mist_gray fg:dark_ink bold"
+format = "[ $user ]($style)"
+
+[directory]
+style = "bg:glacier_blue fg:dark_ink bold"
+format = "[ $path ]($style)"
+truncation_length = 2
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = ""
+style = "bg:twilight_blue fg:dark_ink bold"
+format = "[ $symbol $branch ]($style)"
+
+[git_status]
+style = "bg:twilight_blue fg:dark_ink bold"
+format = "[$all_status$ahead_behind ]($style)"
+
+[cmd_duration]
+min_time = 1000
+style = "bg:alpine_peach fg:dark_ink bold"
+format = "[    $duration ]($style)"
+
+[character]
+success_symbol = "[❯](bold glacier_blue)"
+error_symbol = "[❯](bold error_red)"
