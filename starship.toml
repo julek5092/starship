@@ -1,53 +1,26 @@
-# ~/.config/starship.toml
 add_newline = false
-palette = "alpine_twilight"
 
 format = """
-[](mist_gray)\
+[\uE0BA](fg:#7344b2)\
 $username\
-[](bg:glacier_blue fg:mist_gray)\
+[\uE0BC](fg:#7344b2 bg:#5a2d9c)\
 $directory\
-[](bg:twilight_blue fg:glacier_blue)\
-$git_branch\
-$git_status\
-[](bg:alpine_peach fg:twilight_blue)\
-$cmd_duration\
-[](fg:alpine_peach) \
+[\uE0BC](fg:#5a2d9c bg:#8e5cc9)\
+[\uE0BC](fg:#8e5cc9 bg:#b7a2da)\
+[\uE0BC](fg:#b7a2da) \
 $character"""
-
-[palettes.alpine_twilight]
-mist_gray = "#94A3B8"      # Cool mountain shadow gray
-glacier_blue = "#9BB4D8"   # Pale twilight sky blue
-twilight_blue = "#7A98C4"  # Mid-sky periwinkle blue
-alpine_peach = "#E2A699"   # Subtle sunset highlight
-dark_ink = "#131722"       # Matches your terminal background
-error_red = "#F87171"
 
 [username]
 show_always = true
-style_user = "bg:mist_gray fg:dark_ink bold"
+style_user = "bold fg:#fbfbfc bg:#7344b2"
+style_root = "bold fg:#fecdd3 bg:#7344b2"
 format = "[ $user ]($style)"
 
 [directory]
-style = "bg:glacier_blue fg:dark_ink bold"
+style = "bold fg:#fbfbfc bg:#5a2d9c"
 format = "[ $path ]($style)"
-truncation_length = 2
-truncation_symbol = "…/"
-
-[git_branch]
-symbol = ""
-style = "bg:twilight_blue fg:dark_ink bold"
-format = "[ $symbol $branch ]($style)"
-
-[git_status]
-style = "bg:twilight_blue fg:dark_ink bold"
-format = "[$all_status$ahead_behind ]($style)"
-
-[cmd_duration]
-min_time = 1000
-style = "bg:alpine_peach fg:dark_ink bold"
-format = "[    $duration ]($style)"
+truncation_length = 3
 
 [character]
-success_symbol = "[❯](bold glacier_blue)"
-error_symbol = "[❯](bold error_red)"
+success_symbol = "[❯](bold #b7a2da)"
+error_symbol = "[❯](bold fg:#fb7185)"
