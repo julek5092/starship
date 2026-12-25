@@ -3,6 +3,7 @@ add_newline = false
 format = """
 [\uE0BA](fg:#7344b2)\
 $username\
+$hostname\
 [\uE0BC](fg:#7344b2 bg:#5a2d9c)\
 $directory\
 [\uE0BC](fg:#5a2d9c bg:#8e5cc9)\
@@ -14,7 +15,12 @@ $character"""
 show_always = true
 style_user = "bold fg:#fbfbfc bg:#7344b2"
 style_root = "bold fg:#fecdd3 bg:#7344b2"
-format = "[ $user ]($style)"
+format = "[ $user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bold fg:#fbfbfc bg:#7344b2"
+format = "[@$hostname ]($style)"
 
 [directory]
 style = "bold fg:#fbfbfc bg:#5a2d9c"
